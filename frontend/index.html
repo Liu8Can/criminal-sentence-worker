@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>刑事法律期限计算器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>刑事法律期限计算器</h1>
+    <form id="calc-form">
+      <fieldset>
+        <legend>输入区</legend>
+        <label>判决书接到日期：<input type="date" id="dateReceived" required></label>
+        <span class="tip" title="指当事人或其律师实际签收判决书的日期">？</span>
+        <br>
+        <label>判决类型：</label>
+        <label><input type="radio" name="sentenceType" value="actual" checked> 实刑</label>
+        <label><input type="radio" name="sentenceType" value="probation"> 缓刑</label>
+        <div id="actual-section">
+          <label>判处刑期：</label>
+          <input type="number" id="actual-years" min="0" placeholder="年"> 年
+          <input type="number" id="actual-months" min="0" max="11" placeholder="月"> 月
+          <input type="number" id="actual-days" min="0" max="31" placeholder="日"> 日
+          <br>
+          <label>判决前羁押：</label>
+          <input type="date" id="detention-start"> 至 <input type="date" id="detention-end">
+          <span class="tip" title="如不确定结束日，可留空，系统将默认计算至判决生效前一日">？</span>
+        </div>
+        <div id="probation-section" style="display:none;">
+          <label>原判刑期：</label>
+          <input type="number" id="probation-years" min="0" placeholder="年"> 年
+          <input type="number" id="probation-months" min="0" max="11" placeholder="月"> 月
+          <input type="number" id="probation-days" min="0" max="31" placeholder="日"> 日
+          <br>
+          <label>缓刑考验期：</label>
+          <input type="number" id="probation-term-years" min="0" placeholder="年"> 年
+          <input type="number" id="probation-term-months" min="0" max="11" placeholder="月"> 月
+        </div>
+      </fieldset>
+      <button type="submit">开始计算</button>
+    </form>
+    <fieldset>
+      <legend>结果区</legend>
+      <ul id="result-list"></ul>
+    </fieldset>
+    <footer>
+      <p class="disclaimer">本工具计算结果仅供参考，不构成任何法律意见。具体日期请以司法机关的正式法律文书为准。</p>
+    </footer>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html> 

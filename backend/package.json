@@ -1,0 +1,9 @@
+{
+  "name": "criminal-sentence-worker",
+  "version": "1.0.0",
+  "main": "worker.js",
+  "type": "module",
+  "dependencies": {
+    "date-fns": "^2.30.0"
+  }
+} 
